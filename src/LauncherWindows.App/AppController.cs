@@ -44,6 +44,11 @@ internal sealed class AppController
 
     public void Start()
     {
+        if (!State.Settings.FirstRunCompleted && InstallerLanguage() is { } installerLanguage)
+        {
+            State.Settings.Language = installerLanguage;
+        }
+
         Loc.SetLanguage(State.Settings.Language);
         Views.DockVisuals.InstantTooltips = State.Settings.InstantTooltips;
         GlassAppearance.Transparency = State.Settings.Transparency;
@@ -455,6 +460,32 @@ internal sealed class AppController
         {
             Services.DesktopIcons.SetVisible(!s.HideDesktopIcons);
         }
+    }
+
+    /// <summary>
+    /// Language picked in the installer (HKCU for a per-user install, HKLM for all users), if supported.
+    /// Only used until the first-run assistant has been completed.
+    /// </summary>
+    private static string? InstallerLanguage()
+    {
+        foreach (var root in new[] { Microsoft.Win32.Registry.CurrentUser, Microsoft.Win32.Registry.LocalMachine })
+        {
+            try
+            {
+                using var key = root.OpenSubKey(@"Software\LauncherWindows");
+                if (key?.GetValue("Language") is string language
+                    && AppSettings.SupportedLanguages.FirstOrDefault(l => l.Equals(language, StringComparison.OrdinalIgnoreCase)) is { } supported)
+                {
+                    return supported;
+                }
+            }
+            catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException or IOException)
+            {
+                AppServices.Log.LogError("Installer language", ex);
+            }
+        }
+
+        return null;
     }
 
     public void Exit()
