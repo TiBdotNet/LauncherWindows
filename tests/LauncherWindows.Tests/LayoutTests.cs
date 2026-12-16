@@ -24,6 +24,38 @@ public class LayoutTests
         Assert.Equal(new RectI(1920 - 8 - 60, 320, 60, 400), rect);
     }
 
+    [Theory]
+    [InlineData(0.0, 0)]
+    [InlineData(1.0, 1720)]
+    [InlineData(0.25, 430)]
+    public void Place_Bottom_FollowsEdgePosition(double position, int expectedX)
+    {
+        var rect = DockLayoutEngine.Place(DockMode.Bottom, new SizeI(200, 60), WorkArea, null, position);
+        Assert.Equal(new RectI(expectedX, 1040 - 8 - 60, 200, 60), rect);
+    }
+
+    [Fact]
+    public void Place_Left_FollowsEdgePositionVertically()
+    {
+        var rect = DockLayoutEngine.Place(DockMode.Left, new SizeI(60, 400), WorkArea, null, 1.0);
+        Assert.Equal(new RectI(8, 640, 60, 400), rect);
+    }
+
+    [Fact]
+    public void EdgePositionFor_IsInverseOfPlace_AndSnapsToCentre()
+    {
+        var size = new SizeI(200, 60);
+        Assert.Equal(0.0, DockLayoutEngine.EdgePositionFor(DockMode.Bottom, size, WorkArea, -50, 16));
+        Assert.Equal(1.0, DockLayoutEngine.EdgePositionFor(DockMode.Top, size, WorkArea, 5000, 16));
+        Assert.Equal(0.5, DockLayoutEngine.EdgePositionFor(DockMode.Bottom, size, WorkArea, 860 + 10, 16));
+
+        var position = DockLayoutEngine.EdgePositionFor(DockMode.Bottom, size, WorkArea, 300, 16);
+        Assert.Equal(300, DockLayoutEngine.Place(DockMode.Bottom, size, WorkArea, null, position).X);
+
+        var vertical = DockLayoutEngine.EdgePositionFor(DockMode.Right, new SizeI(60, 400), WorkArea, 100, 16);
+        Assert.Equal(100, DockLayoutEngine.Place(DockMode.Right, new SizeI(60, 400), WorkArea, null, vertical).Y);
+    }
+
     [Fact]
     public void Place_Island_KeepsPositionButClampsToWorkArea()
     {

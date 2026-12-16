@@ -24,6 +24,9 @@ internal sealed class DockWindow : GlassWindow
     private const int SnapThresholdDip = 24;
     private const int SnapHysteresisDip = 40;
 
+    /// <summary>While sliding a docked bar along its edge, it locks to the centre within this distance.</summary>
+    private const int CenterSnapDip = 16;
+
     private readonly AppController _app;
     private readonly StackPanel _panel = new();
     private readonly ChromeHandle _handle;
@@ -389,7 +392,7 @@ internal sealed class DockWindow : GlassWindow
         var size = _metrics.Measure(_items.Select(i => i.Item.VisualKind).ToList(), _builtOrientation, includeHandle: true)
             .ToPixels(RasterScale);
         PointI? island = Layout.HasIslandPosition ? new PointI(Layout.IslandX, Layout.IslandY) : null;
-        var rect = DockLayoutEngine.Place(Mode, size, work, island);
+        var rect = DockLayoutEngine.Place(Mode, size, work, island, Layout.EdgePosition);
         MoveAndResize(rect);
         _placed = true;
         RememberAnchor(rect);
@@ -434,9 +437,20 @@ internal sealed class DockWindow : GlassWindow
 
         var size = _metrics.Measure(_items.Select(i => i.Item.VisualKind).ToList(), _builtOrientation, includeHandle: true).ToPixels(scale);
         proposed = proposed with { Width = size.Width, Height = size.Height };
-        var rect = mode.IsDocked()
-            ? DockLayoutEngine.Place(mode, size, work, null)
-            : DockLayoutEngine.Clamp(proposed, work);
+        RectI rect;
+        if (mode.IsDocked())
+        {
+            // Slide along the edge with the cursor (handle under it), snapping back to the centre near it.
+            var start = mode.Orientation() == DockOrientation.Horizontal ? proposed.X : proposed.Y;
+            var centerSnap = (int)Math.Round(CenterSnapDip * scale);
+            Layout.EdgePosition = DockLayoutEngine.EdgePositionFor(mode, size, work, start, centerSnap);
+            rect = DockLayoutEngine.Place(mode, size, work, null, Layout.EdgePosition);
+        }
+        else
+        {
+            rect = DockLayoutEngine.Clamp(proposed, work);
+        }
+
         MoveAndResize(rect);
         RememberAnchor(rect);
     }

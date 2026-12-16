@@ -22,6 +22,7 @@ public sealed class UserState
         Catalog.Categories ??= [];
         Catalog.Dock ??= [];
         Layout ??= new LayoutState();
+        Layout.EdgePosition = double.IsFinite(Layout.EdgePosition) ? Math.Clamp(Layout.EdgePosition, 0, 1) : 0.5;
         Settings ??= new AppSettings();
         Settings.Normalize();
 
@@ -54,6 +55,11 @@ public sealed class LayoutState
     public int IslandY { get; set; }
 
     public bool HasIslandPosition { get; set; }
+
+    /// <summary>
+    /// Where a docked bar sits along its edge: 0 = left/top end, 1 = right/bottom end, 0.5 = centred.
+    /// </summary>
+    public double EdgePosition { get; set; } = 0.5;
 
     /// <summary>A point on the monitor the dock was last on (physical pixels), used to pick the monitor at restore.</summary>
     public int AnchorX { get; set; }

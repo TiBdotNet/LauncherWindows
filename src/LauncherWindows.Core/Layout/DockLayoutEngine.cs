@@ -19,25 +19,62 @@ public static class DockLayoutEngine
     /// <summary>Gap between a docked bar and the work-area edge.</summary>
     public const int EdgeMargin = 8;
 
+    /// <summary>Position along an edge that means "centred".</summary>
+    public const double CenteredEdgePosition = 0.5;
+
     /// <summary>
-    /// Places the dock for the given mode on a monitor work area. Docked modes centre the bar on the edge;
+    /// Places the dock for the given mode on a monitor work area. Docked modes put the bar on the edge at
+    /// <paramref name="edgePosition"/> along it (0 = left/top end, 1 = right/bottom end, 0.5 = centred);
     /// island mode keeps the requested position, clamped inside the work area.
     /// </summary>
-    public static RectI Place(DockMode mode, SizeI size, RectI workArea, PointI? islandPosition, int margin = EdgeMargin)
+    public static RectI Place(
+        DockMode mode,
+        SizeI size,
+        RectI workArea,
+        PointI? islandPosition,
+        double edgePosition = CenteredEdgePosition,
+        int margin = EdgeMargin)
     {
+        var t = double.IsFinite(edgePosition) ? Math.Clamp(edgePosition, 0, 1) : CenteredEdgePosition;
+        var alongX = workArea.X + (int)Math.Round(Math.Max(0, workArea.Width - size.Width) * t);
+        var alongY = workArea.Y + (int)Math.Round(Math.Max(0, workArea.Height - size.Height) * t);
         var centeredX = workArea.X + ((workArea.Width - size.Width) / 2);
-        var centeredY = workArea.Y + ((workArea.Height - size.Height) / 2);
         var rect = mode switch
         {
-            DockMode.Top => new RectI(centeredX, workArea.Y + margin, size.Width, size.Height),
-            DockMode.Bottom => new RectI(centeredX, workArea.Bottom - margin - size.Height, size.Width, size.Height),
-            DockMode.Left => new RectI(workArea.X + margin, centeredY, size.Width, size.Height),
-            DockMode.Right => new RectI(workArea.Right - margin - size.Width, centeredY, size.Width, size.Height),
+            DockMode.Top => new RectI(alongX, workArea.Y + margin, size.Width, size.Height),
+            DockMode.Bottom => new RectI(alongX, workArea.Bottom - margin - size.Height, size.Width, size.Height),
+            DockMode.Left => new RectI(workArea.X + margin, alongY, size.Width, size.Height),
+            DockMode.Right => new RectI(workArea.Right - margin - size.Width, alongY, size.Width, size.Height),
             _ => islandPosition is { } p
                 ? RectI.From(p, size)
                 : new RectI(centeredX, workArea.Bottom - (margin * 6) - size.Height, size.Width, size.Height),
         };
         return Clamp(rect, workArea);
+    }
+
+    /// <summary>
+    /// Inverse of <see cref="Place"/> along the edge: the edge position (0..1) at which a docked bar of
+    /// <paramref name="size"/> would start at <paramref name="desiredStart"/> (its left X for a horizontal
+    /// edge, its top Y for a vertical one). Within <paramref name="centerSnap"/> pixels of the centre it
+    /// snaps to exactly <see cref="CenteredEdgePosition"/>, so the centre is easy to find again.
+    /// </summary>
+    public static double EdgePositionFor(DockMode mode, SizeI size, RectI workArea, int desiredStart, int centerSnap)
+    {
+        var vertical = mode.Orientation() == DockOrientation.Vertical;
+        var origin = vertical ? workArea.Y : workArea.X;
+        var free = vertical ? workArea.Height - size.Height : workArea.Width - size.Width;
+        if (free <= 0)
+        {
+            return CenteredEdgePosition;
+        }
+
+        var offset = Math.Clamp(desiredStart - origin, 0, free);
+        if (Math.Abs(offset - (free / 2.0)) <= centerSnap)
+        {
+            return CenteredEdgePosition;
+        }
+
+        return offset / (double)free;
     }
 
     /// <summary>Keeps a rectangle inside the work area (if it is larger, its top-left edge wins).</summary>
