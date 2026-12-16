@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Catalog_AllShortcuts" xml:space="preserve"><value>Tous les raccourcis</value></data>
+  <data name="Catalog_CatalogOnly" xml:space="preserve"><value>Catalogue seulement</value></data>
+  <data name="Catalog_Categories" xml:space="preserve"><value>Catégories</value></data>
+  <data name="Catalog_DefaultNewName" xml:space="preserve"><value>Nouvelle catégorie</value></data>
+  <data name="Catalog_EmptyList" xml:space="preserve"><value>Aucun raccourci ici.</value></data>
+  <data name="Catalog_Help" xml:space="preserve"><value>Glissez des raccourcis sur une catégorie pour les déplacer. Clic droit sur une catégorie ou un raccourci pour plus d'actions.</value></data>
+  <data name="Catalog_MoveTo" xml:space="preserve"><value>Déplacer vers {0}</value></data>
+  <data name="Catalog_NamePlaceholder" xml:space="preserve"><value>Nom de la catégorie</value></data>
+  <data name="Catalog_NewTitle" xml:space="preserve"><value>Nouvelle catégorie</value></data>
+  <data name="Catalog_OnDock" xml:space="preserve"><value>Sur le dock</value></data>
+  <data name="Catalog_RenameTitle" xml:space="preserve"><value>Renommer la catégorie</value></data>
+  <data name="Catalog_Shortcuts" xml:space="preserve"><value>Raccourcis</value></data>
+  <data name="Catalog_Title" xml:space="preserve"><value>Organiser les catégories</value></data>
+  <data name="Catalog_Uncategorized" xml:space="preserve"><value>Sans catégorie</value></data>
+  <data name="Category_Applications" xml:space="preserve"><value>Applications</value></data>
+  <data name="Category_Development" xml:space="preserve"><value>Développement</value></data>
+  <data name="Category_Folders" xml:space="preserve"><value>Dossiers</value></data>
+  <data name="Category_Games" xml:space="preserve"><value>Jeux</value></data>
+  <data name="Category_Internet" xml:space="preserve"><value>Internet</value></data>
+  <data name="Category_Media" xml:space="preserve"><value>Média</value></data>
+  <data name="Category_None" xml:space="preserve"><value>Catégorie</value></data>
+  <data name="Category_Office" xml:space="preserve"><value>Bureautique</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Fermer</value></data>
+  <data name="Common_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Common_Off" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="Common_On" xml:space="preserve"><value>Activé</value></data>
+  <data name="Dock_CategoryTooltip" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Dock_DropCaption" xml:space="preserve"><value>Ajouter au dock</value></data>
+  <data name="Dock_HandleTooltip" xml:space="preserve"><value>Glisser pour déplacer · clic droit pour les options</value></data>
+  <data name="Dock_RecycleBin" xml:space="preserve"><value>Corbeille</value></data>
+  <data name="Dock_RecycleBinEmpty" xml:space="preserve"><value>Corbeille (vide)</value></data>
+  <data name="Dock_RecycleBinItems" xml:space="preserve"><value>Corbeille ({0} éléments)</value></data>
+  <data name="Dock_Separator" xml:space="preserve"><value>Séparateur</value></data>
+  <data name="Dock_Settings" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Menu_AddSeparator" xml:space="preserve"><value>Ajouter un séparateur après</value></data>
+  <data name="Menu_Dissolve" xml:space="preserve"><value>Dégrouper</value></data>
+  <data name="Menu_EmptyRecycleBin" xml:space="preserve"><value>Vider la corbeille</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>Quitter</value></data>
+  <data name="Menu_ImportDesktop" xml:space="preserve"><value>Importer les raccourcis du bureau</value></data>
+  <data name="Menu_MoveTo" xml:space="preserve"><value>Déplacer vers</value></data>
+  <data name="Menu_NewCategory" xml:space="preserve"><value>Nouvelle catégorie</value></data>
+  <data name="Menu_NoCategory" xml:space="preserve"><value>Aucune catégorie</value></data>
+  <data name="Menu_Open" xml:space="preserve"><value>Ouvrir</value></data>
+  <data name="Menu_OpenLocation" xml:space="preserve"><value>Ouvrir l'emplacement du fichier</value></data>
+  <data name="Menu_Organize" xml:space="preserve"><value>Organiser les catégories</value></data>
+  <data name="Menu_PinToDock" xml:space="preserve"><value>Épingler au dock</value></data>
+  <data name="Menu_Position" xml:space="preserve"><value>Position</value></data>
+  <data name="Menu_PositionBottom" xml:space="preserve"><value>En bas</value></data>
+  <data name="Menu_PositionIsland" xml:space="preserve"><value>Flottant (îlot)</value></data>
+  <data name="Menu_PositionLeft" xml:space="preserve"><value>À gauche</value></data>
+  <data name="Menu_PositionRight" xml:space="preserve"><value>À droite</value></data>
+  <data name="Menu_PositionTop" xml:space="preserve"><value>En haut</value></data>
+  <data name="Menu_RemoveFromCategory" xml:space="preserve"><value>Retirer de la catégorie</value></data>
+  <data name="Menu_RemoveFromDock" xml:space="preserve"><value>Retirer du dock</value></data>
+  <data name="Menu_RemoveFromLauncher" xml:space="preserve"><value>Supprimer du launcher</value></data>
+  <data name="Menu_RemoveSeparator" xml:space="preserve"><value>Retirer le séparateur</value></data>
+  <data name="Menu_Rename" xml:space="preserve"><value>Renommer</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Menu_ShowCategory" xml:space="preserve"><value>Afficher les raccourcis</value></data>
+  <data name="Onboarding_Body" xml:space="preserve"><value>Votre dock est prêt. Choisissez comment démarrer.</value></data>
+  <data name="Onboarding_Continue" xml:space="preserve"><value>Continuer</value></data>
+  <data name="Onboarding_HideIcons" xml:space="preserve"><value>Masquer les icônes du bureau (le launcher les porte)</value></data>
+  <data name="Onboarding_Hint" xml:space="preserve"><value>Vous pourrez tout modifier plus tard dans les Paramètres.</value></data>
+  <data name="Onboarding_Import" xml:space="preserve"><value>Importer mes raccourcis du bureau, classés par catégories</value></data>
+  <data name="Onboarding_Skip" xml:space="preserve"><value>Passer</value></data>
+  <data name="Onboarding_Title" xml:space="preserve"><value>Bienvenue dans LauncherWindows</value></data>
+  <data name="Settings_AlwaysOnTop" xml:space="preserve"><value>Toujours au premier plan</value></data>
+  <data name="Settings_Backdrop" xml:space="preserve"><value>Matériau d'arrière-plan</value></data>
+  <data name="Settings_BackdropAcrylic" xml:space="preserve"><value>Acrylique</value></data>
+  <data name="Settings_BackdropClear" xml:space="preserve"><value>Verre net (sans flou)</value></data>
+  <data name="Settings_BackdropMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Settings_StripLayout" xml:space="preserve"><value>Disposition d'une catégorie ouverte</value></data>
+  <data name="Settings_StripLayoutIcons" xml:space="preserve"><value>Icônes</value></data>
+  <data name="Settings_StripLayoutTiles" xml:space="preserve"><value>Tuiles avec noms</value></data>
+  <data name="Settings_StripLayoutList" xml:space="preserve"><value>Liste avec noms</value></data>
+  <data name="Settings_StripAnimation" xml:space="preserve"><value>Animation d'ouverture</value></data>
+  <data name="Settings_StripAnimationSpring" xml:space="preserve"><value>Jaillissement</value></data>
+  <data name="Settings_StripAnimationCascade" xml:space="preserve"><value>Cascade</value></data>
+  <data name="Settings_StripAnimationZoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="Settings_StripAnimationWave" xml:space="preserve"><value>Vague</value></data>
+  <data name="Settings_StripAnimationFade" xml:space="preserve"><value>Fondu</value></data>
+  <data name="Settings_StripAnimationNone" xml:space="preserve"><value>Aucune</value></data>
+  <data name="Settings_Transparency" xml:space="preserve"><value>Transparence de l'interface : {0} %</value></data>
+  <data name="Settings_TransparencyHelp" xml:space="preserve"><value>S'applique en direct. 50 % correspond au rendu Windows ; 0 % est opaque.</value></data>
+  <data name="Settings_Blur" xml:space="preserve"><value>Flou du verre net : {0}</value></data>
+  <data name="Settings_BlurHelp" xml:space="preserve"><value>Uniquement avec « Verre net ». 0 est parfaitement net.</value></data>
+  <data name="Settings_Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Settings_HideDesktopIcons" xml:space="preserve"><value>Masquer les icônes du bureau</value></data>
+  <data name="Settings_HideDesktopIconsHelp" xml:space="preserve"><value>Vos raccourcis restent disponibles dans le launcher.</value></data>
+  <data name="Settings_IconSize" xml:space="preserve"><value>Taille des icônes : {0} px</value></data>
+  <data name="Settings_InstantTooltips" xml:space="preserve"><value>Afficher le nom instantanément au survol</value></data>
+  <data name="Settings_SyncDesktop" xml:space="preserve"><value>Synchroniser avec le bureau</value></data>
+  <data name="Settings_SyncDesktopHelp" xml:space="preserve"><value>Les nouveaux fichiers et raccourcis du bureau sont ajoutés automatiquement. Ce que vous supprimez du launcher reste supprimé.</value></data>
+  <data name="Tray_ShowDock" xml:space="preserve"><value>Afficher le launcher</value></data>
+  <data name="Settings_ImportDesktop" xml:space="preserve"><value>Importer le bureau</value></data>
+  <data name="Settings_ImportResult" xml:space="preserve"><value>{0} nouveau(x) raccourci(s) importé(s).</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Langue</value></data>
+  <data name="Settings_Organize" xml:space="preserve"><value>Organiser les catégories</value></data>
+  <data name="Settings_Save" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="Settings_Scale" xml:space="preserve"><value>Échelle du launcher : {0} %</value></data>
+  <data name="Settings_SectionAppearance" xml:space="preserve"><value>Apparence</value></data>
+  <data name="Settings_SectionBehavior" xml:space="preserve"><value>Comportement</value></data>
+  <data name="Settings_SectionShortcuts" xml:space="preserve"><value>Raccourcis</value></data>
+  <data name="Settings_StartWithWindows" xml:space="preserve"><value>Démarrer avec Windows</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Strip_DropCaption" xml:space="preserve"><value>Ajouter à cette catégorie</value></data>
+  <data name="Strip_Empty" xml:space="preserve"><value>Cette catégorie est vide. Déposez des fichiers ici ou ouvrez Organiser les catégories.</value></data>
+</root>

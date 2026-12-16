@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Domain, catalog rules and layout math. No UI, no Windows APIs: fully unit-testable. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>LauncherWindows.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LauncherWindows.Tests" />
+  </ItemGroup>
+</Project>

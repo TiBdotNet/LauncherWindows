@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="LauncherWindows.App.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Shared glass chrome: every launcher window uses the same border, radius and padding. -->
+            <CornerRadius x:Key="GlassCornerRadius">8</CornerRadius>
+            <Thickness x:Key="GlassBorderThickness">1</Thickness>
+            <Thickness x:Key="GlassContentPadding">20,16,20,20</Thickness>
+
+            <Style x:Key="SectionHeaderStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
+                <Setter Property="Margin" Value="0,12,0,4" />
+            </Style>
+
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="GlassBorderBrush" Color="#33FFFFFF" />
+                    <SolidColorBrush x:Key="GlassTintBrush" Color="#14000000" />
+                    <SolidColorBrush x:Key="DockTileBrush" Color="#1AFFFFFF" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="GlassBorderBrush" Color="#26000000" />
+                    <SolidColorBrush x:Key="GlassTintBrush" Color="#0AFFFFFF" />
+                    <SolidColorBrush x:Key="DockTileBrush" Color="#14000000" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="GlassBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="GlassTintBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="DockTileBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="LauncherWindows.App.Views.CatalogView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- 100 % context menus and drag-and-drop: no row of action buttons. -->
+    <Grid RowSpacing="12" ColumnSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <TextBlock x:Name="HelpText" x:FieldModifier="internal" Grid.ColumnSpan="2" TextWrapping="Wrap" Opacity="0.8" />
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="CategoriesHeader" x:FieldModifier="internal" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
+            <Button x:Name="NewCategoryButton" x:FieldModifier="internal" Grid.Column="1" Padding="6" Background="Transparent" BorderThickness="0">
+                <FontIcon Glyph="&#xE710;" FontSize="14" />
+            </Button>
+        </Grid>
+        <TextBlock x:Name="ShortcutsHeader" x:FieldModifier="internal" Grid.Row="1" Grid.Column="1" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
+
+        <ListView x:Name="CategoryList" x:FieldModifier="internal" Grid.Row="2" SelectionMode="Single" Background="Transparent" />
+        <Grid Grid.Row="2" Grid.Column="1">
+            <ListView x:Name="ShortcutList" x:FieldModifier="internal" SelectionMode="Extended" CanDragItems="True" Background="Transparent" />
+            <TextBlock x:Name="EmptyText" x:FieldModifier="internal" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.6" Visibility="Collapsed" />
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,15 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+    <Platform Name="ARM64" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/LauncherWindows.Core/LauncherWindows.Core.csproj" />
+    <Project Path="src/LauncherWindows.Infrastructure/LauncherWindows.Infrastructure.csproj" />
+    <Project Path="src/LauncherWindows.App/LauncherWindows.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LauncherWindows.Tests/LauncherWindows.Tests.csproj" />
+  </Folder>
+</Solution>
